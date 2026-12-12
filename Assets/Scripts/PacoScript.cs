@@ -1,21 +1,27 @@
+
 using UnityEngine;
 
+// Ponlo en cada personaje, con el tag "Objetivo" o "Inocente"
 public class PacoScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private bool eliminado = false; // Evita contar dos veces el mismo
 
-    // Update is called once per frame
-    void Update()
+    public void Eliminar()
     {
-        
+        if (eliminado) return;
+        eliminado = true;
+
+        GestorPuzzle.instancia.PersonajeEliminado(gameObject);
+        Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        Destroy(gameObject);
+        // Solo las balas, para que el suelo no lo destruya
+        if (collision.gameObject.CompareTag("Bala"))
+        {
+            Destroy(collision.gameObject);
+            Eliminar();
+        }
     }
 }

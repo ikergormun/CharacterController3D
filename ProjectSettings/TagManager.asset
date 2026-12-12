@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - Cubo
+  - Objetivo
+  - Inocente
+  - Bala
   layers:
   - Default
   - TransparentFX

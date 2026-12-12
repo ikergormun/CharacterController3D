@@ -40,7 +40,8 @@ public class RayosControllador : MonoBehaviour
 
         Debug.DrawRay(rayo.origin, rayo.direction * alcanceInteraccion, Color.red, 2f);
 
-        GameObject bullet = Instantiate(bulletPrefab, pivoteCamara.position, Quaternion.identity);
+        GameObject bullet = Instantiate(bulletPrefab, pivoteCamara.position + rayo.direction * 0.8f, Quaternion.identity);
+        Destroy(bullet, 5f); // Las balas que fallan desaparecen
 
         bullet.GetComponent<Rigidbody>().AddForce(rayo.direction * shootForce, ForceMode.Impulse);
 
@@ -64,7 +65,11 @@ public class RayosControllador : MonoBehaviour
         RaycastHit hit;
         if (Physics.Raycast(rayo, out hit, alcanceInteraccion))
         {
-            if(hit.collider.gameObject.tag == "Cubo")
+            if (hit.collider.TryGetComponent(out PacoScript personaje))
+            {
+                personaje.Eliminar();
+            }
+            else if (hit.collider.CompareTag("Cubo"))
             {
                 Destroy(hit.collider.gameObject);
             }

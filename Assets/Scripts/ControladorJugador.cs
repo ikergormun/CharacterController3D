@@ -90,7 +90,7 @@ public class ControladorJugador : MonoBehaviour
 
         //5. Aplicamos la rotación al pivote (LOCAL)
         pivoteCamara.localRotation = Quaternion.Euler(inclinacion, 0f, 0f);
-        
+
     }
 
     void MoverPersonaje()
@@ -104,13 +104,13 @@ public class ControladorJugador : MonoBehaviour
         direccion = Vector3.ClampMagnitude(direccion, 1f);
 
         //Gestionar la velocidad en Y e implementar el salto
-        if(controlador.isGrounded && saltar.WasPressedThisFrame())
+        if (controlador.isGrounded && saltar.WasPressedThisFrame())
         {
             velocidadVertical = Mathf.Sqrt(alturaSalto * -2f * gravedad);
         }
 
         velocidadVertical += gravedad * Time.deltaTime;
-        
+
         //3. Calcular vector desplazamiento final para utilizar con el Move
         Vector3 desplazamiento = direccion * velocidad;
 
@@ -139,7 +139,11 @@ public class ControladorJugador : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if(hit.gameObject.tag == "Cubo")
+        if (hit.gameObject.TryGetComponent(out PacoScript personaje))
+        {
+            personaje.Eliminar();
+        }
+        else if (hit.gameObject.CompareTag("Cubo"))
         {
             Destroy(hit.gameObject);
         }
